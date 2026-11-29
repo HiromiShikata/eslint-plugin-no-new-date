@@ -20,7 +20,7 @@ const packageManifestFileName = 'package.json';
 const packageLockfileFileName = 'package-lock.json';
 
 const devDependencyMinimumVersionCases: DevDependencyMinimumVersionCase[] = [
-  { packageName: '@babel/core', minimumVersion: '8.1.2' },
+  { packageName: '@babel/core', minimumVersion: '8.1.3' },
   { packageName: '@babel/eslint-parser', minimumVersion: '8.1.2' },
   { packageName: '@babel/preset-typescript', minimumVersion: '8.0.7' },
   { packageName: '@swc/core', minimumVersion: '1.16.18' },
