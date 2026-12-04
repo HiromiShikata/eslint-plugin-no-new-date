@@ -121,6 +121,8 @@ web_modules/
 .env.test.local
 .env.production.local
 .env.local
+.env.*
+!.env.example
 
 # private keys and credential artifacts
 *.pem
