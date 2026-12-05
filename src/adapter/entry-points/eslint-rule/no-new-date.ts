@@ -16,7 +16,7 @@ const isUserDefinedInScopeChain = (
   return false;
 };
 
-const scopeGet = (
+const getScopeOfNode = (
   context: import('eslint').Rule.RuleContext,
   node: Parameters<import('eslint').SourceCode['getScope']>[0],
 ): import('eslint').Scope.Scope => {
@@ -49,7 +49,7 @@ const noNewDate: import('eslint').Rule.RuleModule = {
     return {
       NewExpression(node) {
         const { callee } = node;
-        const scope = scopeGet(context, node);
+        const scope = getScopeOfNode(context, node);
 
         if (callee.type === 'Identifier') {
           if (
