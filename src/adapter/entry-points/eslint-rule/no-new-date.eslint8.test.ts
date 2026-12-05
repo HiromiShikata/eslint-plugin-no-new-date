@@ -7,10 +7,7 @@ type LegacyLintMessage = {
 };
 
 type LegacyLinter = {
-  defineRule: (
-    ruleId: string,
-    rule: import('eslint').Rule.RuleModule,
-  ) => void;
+  defineRule: (ruleId: string, rule: import('eslint').Rule.RuleModule) => void;
   verify: (
     code: string,
     config: {
