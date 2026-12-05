@@ -16,6 +16,22 @@ const isUserDefinedInScopeChain = (
   return false;
 };
 
+const getScopeOfNode = (
+  context: import('eslint').Rule.RuleContext,
+  node: Parameters<import('eslint').SourceCode['getScope']>[0],
+): import('eslint').Scope.Scope => {
+  if ('sourceCode' in context) {
+    const { sourceCode } = context;
+    if (sourceCode !== undefined && typeof sourceCode.getScope === 'function') {
+      return sourceCode.getScope(node);
+    }
+  }
+  if ('getScope' in context && typeof context.getScope === 'function') {
+    return context.getScope();
+  }
+  throw new Error('The ESLint rule context does not provide scope access.');
+};
+
 const noNewDate: import('eslint').Rule.RuleModule = {
   meta: {
     type: 'problem',
@@ -33,7 +49,7 @@ const noNewDate: import('eslint').Rule.RuleModule = {
     return {
       NewExpression(node) {
         const { callee } = node;
-        const scope = context.sourceCode.getScope(node);
+        const scope = getScopeOfNode(context, node);
 
         if (callee.type === 'Identifier') {
           if (
