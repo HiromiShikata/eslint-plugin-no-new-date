@@ -44,13 +44,13 @@
     "eslint": ">=8.0.0"
   },
   "devDependencies": {
-    "@babel/core": "8.1.4",
-    "@babel/eslint-parser": "8.1.2",
-    "@babel/preset-typescript": "8.0.7",
+    "@babel/core": "8.1.5",
+    "@babel/eslint-parser": "8.1.5",
+    "@babel/preset-typescript": "8.1.5",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/git": "^11.0.1",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.30",
     "@swc/jest": "^0.2.39",
     "@types/eslint": "9.6.1",
     "@types/jest": "^30.0.0",
@@ -60,32 +60,32 @@
     "eslint": "10.16.0",
     "eslint-8-0-0": "npm:eslint@8.0.0",
     "eslint-8-39-0": "npm:eslint@8.39.0",
-    "eslint-import-resolver-typescript": "^4.4.5",
-    "eslint-plugin-import-x": "4.18.1",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "4.19.0",
     "eslint-plugin-unused-imports": "4.4.1",
     "jest": "30.5.2",
     "jest-html-reporter": "4.4.3",
     "jest-junit": "^17.0.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "semantic-release": "25.0.9",
     "typescript": "^7.0.2"
   },
   "overrides": {
     "handlebars": "^4.7.10",
-    "npm": "^11.21.2",
-    "minimatch": "^11.0.5",
+    "npm": "^12.2.3",
+    "minimatch": "^11.0.10",
     "rimraf": "^6.1.4",
     "test-exclude": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.0"
     },
     "@jest/reporters": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.0"
     },
     "jest-config": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.0"
     },
     "jest-runtime": {
-      "glob": "^14.0.2"
+      "glob": "^15.0.0"
     }
   }
 }
