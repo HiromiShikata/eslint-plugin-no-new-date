@@ -74,19 +74,19 @@
   "overrides": {
     "handlebars": "^4.7.10",
     "npm": "^12.2.3",
-    "minimatch": "^11.0.10",
-    "rimraf": "^6.1.4",
+    "minimatch": "^11.0.22",
+    "rimraf": "^6.1.6",
     "test-exclude": {
-      "glob": "^15.0.0"
+      "glob": "^15.0.10"
     },
     "@jest/reporters": {
-      "glob": "^15.0.0"
+      "glob": "^15.0.10"
     },
     "jest-config": {
-      "glob": "^15.0.0"
+      "glob": "^15.0.10"
     },
     "jest-runtime": {
-      "glob": "^15.0.0"
+      "glob": "^15.0.10"
     }
   }
 }
