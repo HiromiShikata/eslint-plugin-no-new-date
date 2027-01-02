@@ -7,12 +7,14 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Runs the pushed code (dependency install and the formatter). It has no write
+  # permission and no secret, so that code cannot obtain a token that can push.
   format:
     timeout-minutes: 7
     runs-on: ubuntu-latest
     if: github.actor != 'dependabot[bot]'
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
@@ -23,9 +25,45 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: git pull
       - run: npm ci
       - run: npm run fmt && git --no-pager diff
+      - run: git add -A && git diff --cached --binary > "$RUNNER_TEMP/format.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: format-patch
+          path: ${{ runner.temp }}/format.patch
+          if-no-files-found: error
+
+  # Holds the write token but never runs the pushed code. It only applies the
+  # patch as data, after rejecting any patch that touches a workflow file.
+  commit:
+    timeout-minutes: 7
+    needs: format
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]' && needs.format.result == 'success'
+    permissions:
+      contents: write
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: format-patch
+          path: ${{ runner.temp }}/format-patch
+      - name: Apply the format patch as data
+        run: |
+          PATCH="$RUNNER_TEMP/format-patch/format.patch"
+          if [ ! -s "$PATCH" ]; then echo "No formatting changes"; exit 0; fi
+          if git apply --numstat "$PATCH" | awk '$3 ~ /^\.github\// || $1 == "-" {bad=1} END {exit bad}'; then
+            git apply --index "$PATCH"
+          else
+            echo "Patch touches .github/ or a binary file; refusing to apply" >&2
+            exit 1
+          fi
       - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
